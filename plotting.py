@@ -4,7 +4,6 @@ import numpy as np
 from sklearn.metrics import auc, confusion_matrix, roc_curve
 
 def plot_confusion_matrix(y_true, y_pred, classes, normalize=False, title='Confusion matrix', cmap=plt.cm.Blues):
-    """Plots a confusion matrix from one-hot encoded true and predicted labels."""
     cm = confusion_matrix(np.argmax(y_true, axis=1), np.argmax(y_pred, axis=1))
     if normalize:
         cm = cm.astype('float') / cm.sum(axis=1)[:, np.newaxis]
@@ -35,7 +34,6 @@ def plot_confusion_matrix(y_true, y_pred, classes, normalize=False, title='Confu
     plt.show(block=False)
 
 def make_roc(y_true, y_pred, classes, title="Receiver Operating Characteristic (ROC)"):
-    """Plots multi-class ROC curves and prints AUC scores."""
     for i, class_name in enumerate(classes):
         fpr, tpr, _ = roc_curve(y_true[:, i], y_pred[:, i])
         roc_auc = auc(fpr, tpr)

@@ -4,17 +4,18 @@ from matplotlib import pyplot as plt
 from sklearn.metrics import accuracy_score, ConfusionMatrixDisplay, RocCurveDisplay
 from sklearn.preprocessing import StandardScaler
 
+from crossVal import crossVal
 from modelCreation import saveModel, trainModel, createSingle
 from organizeData import getData, splitData
 
 data, X, y = getData()
 
 s = True
-seed = 42
+seed = 50
 X_train, X_val, y_train_full, y_val_full, le = splitData(X, y, s, seed)
 
 
-class_names = ['g', 'q', 't', 'w', 'z']
+class_names = ['t']
 
 for i, target_val in enumerate(class_names):
     os.makedirs(f"model{target_val}", exist_ok=True)
@@ -38,6 +39,9 @@ for i, target_val in enumerate(class_names):
     rebalanced_y = y_train[final_idx]
     rebalanced_X = X_train[final_idx]
     print(rebalanced_y)
+    k = 5
+    config = {"lr": 0.001, "opt": "adam", "reg": None, "scaler": True, "seed": 42}
+    #acc, std, foldScores = crossVal(config, rebalanced_X, rebalanced_y, le, k, i)
 
     scaler = StandardScaler()
     rebalanced_X = scaler.fit_transform(rebalanced_X)
@@ -56,6 +60,12 @@ for i, target_val in enumerate(class_names):
     print(y_keras)
     y_pred = (y_keras >= 0.5).astype(int)
     print(f"Accuracy: {accuracy_score(y_val, y_pred)}")
+    with open(f"model{target_val}/config2.txt", "w") as f:
+        f.write(f"Accuracy (one model): {accuracy_score(y_val, y_pred)}\n")
+        #f.write(f"Mean Accuracy in k Folds Cross Validation: {acc}\n")
+        #f.write(f"Standard Deviation of Accuracy in k Folds Cross Validation: {std}\n")
+        #f.write(f"k Fold Scores: {foldScores}\n")
+        f.write("\n\n")
 
     class_names = [f'not {target_val}', f'{target_val}']
 
@@ -68,7 +78,7 @@ for i, target_val in enumerate(class_names):
     )
 
     plt.title(f"model {target_val} Confusion Matrix")
-    plt.savefig(f"model{target_val}/model {target_val} Confusion Matrix.png")
+    plt.savefig(f"model{target_val}/model {target_val} Confusion Matrix 2.png")
     plt.show(block=False)
 
     RocCurveDisplay.from_predictions(
@@ -80,7 +90,7 @@ for i, target_val in enumerate(class_names):
 
     plt.title(f"model {target_val} ROC Curve")
     plt.grid(alpha=0.3)
-    plt.savefig(f"model{target_val}/model {target_val} ROC Curve.png")
+    plt.savefig(f"model{target_val}/model {target_val} ROC Curve 2.png")
     plt.show(block=False)
 
     saveModel(model)

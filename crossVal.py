@@ -2,7 +2,7 @@ import numpy as np
 import tensorflow as tf
 from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import StandardScaler
-from modelCreation import createModel, trainModel
+from modelCreation import createModel, trainModel, createSingle
 
 
 def crossVal(config, X, y, le, k, i):
@@ -27,10 +27,16 @@ def crossVal(config, X, y, le, k, i):
             X_val = scaler.transform(X_val)
 
         model = createModel(f"model{i}", config["opt"], config["reg"])
+        #model = createSingle(f"model{i}", config["opt"], config["reg"])
 
-        model, history = trainModel(model, config["lr"], X_train, y_train)
+        class_weight = {
+            0: 1.0 / (0.25 * 2),
+            1: 1.0 / (0.75 * 2)
+        }
+        class_weight = None
+        model, history = trainModel(model, config["lr"], X_train, y_train, classWeight=class_weight)
 
-        loss, acc = model.evaluate(X_val, y_val, verbose=0)
+        loss, acc, *_ = model.evaluate(X_val, y_val, verbose=0)
         print(f"Fold {fold} Validation Accuracy: {acc:.4f}")
         fold_scores.append(acc)
 

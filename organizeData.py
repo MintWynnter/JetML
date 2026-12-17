@@ -36,7 +36,7 @@ def splitData(X, y, s, seed):
     le = LabelEncoder()
     y_onehot = le.fit_transform(y)
     y_onehot = to_categorical(y_onehot, 5)
-    X_train, X_test, y_train, y_test = train_test_split(X, y_onehot, test_size=0.2, random_state=seed)
+    X_train, X_test, y_train, y_test = train_test_split(X, y_onehot, test_size=0.4, random_state=seed)
     if s:
         scaler = StandardScaler()
         X_train = scaler.fit_transform(X_train)

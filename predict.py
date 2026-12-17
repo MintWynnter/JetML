@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt
 from sklearn.metrics import accuracy_score, confusion_matrix
-from tensorflow.python.keras.regularizers import l1
+from tensorflow.python.keras.regularizers import l1, l2
 
 from configGen import configGen
 from modelCreation import loadModel
@@ -12,14 +12,15 @@ from organizeData import getData, splitData
 
 np.set_printoptions(threshold=np.inf)
 seeds = [42]
-lrs = [0.00001, 0.001, 0.1]
-regs = [None, l1(0.01)]
-opts = ["sgd", "adam"]
-scalers = [False, True]
+lrs = [0.001]
+regs = [l2(1.0)]
+opts = ["adam"]
+scalers = [True]
 configurations = configGen(seeds, lrs, opts, regs, scalers)
 data, X, y = getData()
 d = {"model": [], "acc": [], "error rate": [], "true": []}
 for i, config in enumerate(configurations):
+    i = i + 24
     print(f"model {i}")
     d["model"].append(i)
     _, X_test, _, y_test, le = splitData(X, y, config["scaler"], config["seed"])

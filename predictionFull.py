@@ -24,8 +24,9 @@ def fullPred(classModel, binModels, X_test):
         mask = (ind == mask_num)
 
         if np.any(mask):
+            cond = .5
             preds = model.predict(X_test[mask], verbose=0).squeeze()
-            preds = (preds >= 0.5).astype(int)
+            preds = (preds >= cond).astype(int)
             is_one = (preds == 1)
             target_indices = np.where(mask)[0][is_one]
             final_preds[target_indices] = mask_num
@@ -43,7 +44,7 @@ modelq = loadModel(f"modelq/model.keras")
 modelt = loadModel(f"modelt/model.keras")
 modelw = loadModel(f"modelw/model.keras")
 modelz = loadModel(f"modelz/model.keras")
-modelClass = loadModel(f"model13/model.keras")
+modelClass = loadModel(f"model24/model.keras")
 
 preds = fullPred(modelClass, [modelg, modelq, modelt, modelw, modelz], X_test)
 
@@ -58,5 +59,5 @@ disp = ConfusionMatrixDisplay.from_predictions(
 )
 
 plt.title(f"Confusion Matrix")
-plt.savefig(f"fullModel/Confusion Matrix.png")
+plt.savefig(f"fullModel2/Confusion Matrix.png")
 plt.show(block=False)

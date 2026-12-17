@@ -6,29 +6,30 @@ from sklearn.metrics import accuracy_score, confusion_matrix
 import numpy as np
 import matplotlib.pyplot as plt
 from configGen import configGen
-from tensorflow.keras.regularizers import l1
+from tensorflow.keras.regularizers import l1, l2
 import tensorflow as tf
 import os
 
 k = 5
-seeds = [42]
-lrs = [0.00001, 0.001, 0.1]
-regs = [None, l1(0.01)]
-opts = ["sgd", "adam"]
-scalers = [False, True]
+seeds = [8]
+lrs = [0.001]
+regs = [l2(1.0)]
+opts = ["adam"]
+scalers = [True]
 configurations = configGen(seeds, lrs, opts, regs, scalers)
 
 data, X, y = getData()
 viewData(data, X, y)
 
 for i, config in enumerate(configurations):
+    i = i + 24
     print(config)
     os.makedirs(f"model{i}", exist_ok=True)
     np.random.seed(config["seed"])
     tf.random.set_seed(config["seed"])
     X_train, X_test, y_train, y_test, le = splitData(X, y, config["scaler"], config["seed"])
 
-    acc, std, foldScores = crossVal(config, X_train, y_train, le, k, i)
+    #acc, std, foldScores = crossVal(config, X_train, y_train, le, k, i)
 
     model = createModel(f"model{i}", config["opt"], config["reg"])
     model, history = trainModel(model, config["lr"], X_train, y_train)
@@ -39,17 +40,17 @@ for i, config in enumerate(configurations):
     print(f"Accuracy: {accuracy_score(np.argmax(y_test, axis=1), np.argmax(y_keras, axis=1))}")
 
     plt.figure(figsize=(5, 5))
-    plot_confusion_matrix(y_test, y_keras, classes=le.classes_, normalize=True, title=f"model{i}/Confusion matrix, model{i}")
+    plot_confusion_matrix(y_test, y_keras, classes=le.classes_, normalize=True, title=f"model{i}/Confusion matrix, model{i} 2")
 
     plt.figure(figsize=(5, 5))
-    make_roc(y_test, y_keras, le.classes_, title=f"model{i}/Receiver Operating Characteristic (ROC), model{i}")
+    make_roc(y_test, y_keras, le.classes_, title=f"model{i}/Receiver Operating Characteristic (ROC), model{i} 2")
 
     saveModel(model)
-    with open(f"model{i}/config.txt", "w") as f:
+    with open(f"model{i}/config2.txt", "w") as f:
         f.write(f"Accuracy (one model): {accuracy_score(np.argmax(y_test, axis=1), np.argmax(y_keras, axis=1))}\n")
-        f.write(f"Mean Accuracy in k Folds Cross Validation: {acc}\n")
-        f.write(f"Standard Deviation of Accuracy in k Folds Cross Validation: {std}\n")
-        f.write(f"k Fold Scores: {foldScores}\n")
+        #f.write(f"Mean Accuracy in k Folds Cross Validation: {acc}\n")
+        #f.write(f"Standard Deviation of Accuracy in k Folds Cross Validation: {std}\n")
+        #f.write(f"k Fold Scores: {foldScores}\n")
         f.write("\n\n")
         for key, value in config.items():
             f.write(f"{key}: {value}\n")
