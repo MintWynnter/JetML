@@ -1,0 +1,11 @@
+Accuracy (one model): 0.709289156626506
+Mean Accuracy in k Folds Cross Validation: 0.7049096345901489
+Standard Deviation of Accuracy in k Folds Cross Validation: 0.012591859709868775
+k Fold Scores: [0.7147740721702576, 0.7156325578689575, 0.6858735084533691, 0.6937198638916016, 0.7145481705665588]
+
+
+seed: 42
+lr: 0.1
+opt: adam
+reg: <keras.src.regularizers.regularizers.L1 object at 0x7f8e468fc1a0>
+scaler: True

@@ -1,0 +1,11 @@
+Accuracy (one model): 0.6244759036144578
+Mean Accuracy in k Folds Cross Validation: 0.5635466933250427
+Standard Deviation of Accuracy in k Folds Cross Validation: 0.11060711896773257
+k Fold Scores: [0.6253313422203064, 0.6186746954917908, 0.6177635788917542, 0.34246236085891724, 0.6135014891624451]
+
+
+seed: 42
+lr: 0.001
+opt: sgd
+reg: None
+scaler: False
